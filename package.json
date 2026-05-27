@@ -1,0 +1,21 @@
+{
+  "name": "jetfill-backend",
+  "version": "0.1.0",
+  "description": "Tailoring backend for the JetFill extension — researches the company and gears the applicant's own resume to a specific job.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
