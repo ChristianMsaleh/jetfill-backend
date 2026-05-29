@@ -12,10 +12,13 @@ import express from "express";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
 import "dotenv/config";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { tailor } from "./tailor.js";
 import { parseResume } from "./parse.js";
 import { answerQuestion } from "./answer.js";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 app.set("trust proxy", 1); // correct client IPs behind a host's proxy
 
@@ -23,6 +26,14 @@ app.set("trust proxy", 1); // correct client IPs behind a host's proxy
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "*";
 app.use(cors({ origin: ALLOWED_ORIGIN }));
 app.use(express.json({ limit: "1mb" }));
+
+// Serve the marketing website (public landing, pricing, bridge pages).
+// Note: this is a static folder served at the root — API routes below take
+// precedence because they're registered before fall-through to static.
+app.use(express.static(path.join(__dirname, "web"), {
+  extensions: ["html"],
+  maxAge: "1h"
+}));
 
 // Rate limit the AI endpoints so a leaked token can't drain your API budget.
 const aiLimiter = rateLimit({
