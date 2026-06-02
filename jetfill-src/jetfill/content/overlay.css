@@ -1,0 +1,180 @@
+/* JetFill — overlay.css : injected into every page */
+
+#jetfill-overlay {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 264px;
+  max-height: 60vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #0f1115;
+  color: #e7e9ee;
+  border: 1px solid #232733;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: 13px;
+  z-index: 2147483647;
+  animation: jf-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#jetfill-overlay.jf-hidden { display: none; }
+
+@keyframes jf-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#jetfill-overlay .jf-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #1c202a;
+}
+
+#jetfill-overlay .jf-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+  animation: jf-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes jf-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+#jetfill-overlay .jf-title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex: 1;
+}
+
+#jetfill-overlay .jf-close {
+  background: none; border: none; color: #6b7280;
+  font-size: 18px; line-height: 1; cursor: pointer; padding: 0;
+}
+#jetfill-overlay .jf-close:hover { color: #e7e9ee; }
+
+#jetfill-overlay .jf-status {
+  padding: 10px 14px;
+  color: #9aa3b2;
+  font-variant-numeric: tabular-nums;
+}
+
+#jetfill-overlay .jf-list {
+  list-style: none; margin: 0; padding: 0 8px 10px;
+  overflow-y: auto;
+}
+
+#jetfill-overlay .jf-list li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 8px; border-radius: 8px;
+  font-size: 12px;
+}
+#jetfill-overlay .jf-list li:nth-child(odd) { background: rgba(255,255,255,0.02); }
+#jetfill-overlay .jf-list em {
+  font-style: normal; font-size: 11px; opacity: 0.7;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+#jetfill-overlay .jf-filled em   { color: #4ade80; }
+#jetfill-overlay .jf-skipped em  { color: #6b7280; }
+#jetfill-overlay .jf-no-option em,
+#jetfill-overlay .jf-error em    { color: #fbbf24; }
+
+/* Highlight applied to fields as they're filled */
+.jetfill-touched {
+  outline: 2px solid #4ade80 !important;
+  outline-offset: 1px !important;
+  transition: outline-color 0.4s ease;
+  border-radius: 4px;
+}
+
+/* "Fill with JetFill" badge injected on job-application pages */
+#jetfill-badge {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 2147483646;
+  background: #4ade80;
+  color: #07120a;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(74,222,128,0.35);
+  animation: jf-badge-in 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+#jetfill-badge:hover { filter: brightness(1.06); transform: translateY(-1px); }
+@keyframes jf-badge-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Guided review panel + neon highlight ===== */
+#jetfill-guide {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  background: #0f1115;
+  color: #e7e9ee;
+  border: 1px solid #2a2f3d;
+  border-radius: 16px;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.5);
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  z-index: 2147483647;
+  animation: jg-in 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+#jetfill-guide.jg-hidden { display: none; }
+@keyframes jg-in { from { opacity:0; transform: translate(-50%, 12px);} to {opacity:1; transform: translate(-50%,0);} }
+
+#jetfill-guide .jg-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 14px; border-bottom: 1px solid #1c202a;
+}
+#jetfill-guide .jg-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: #39ff14;
+  box-shadow: 0 0 0 3px rgba(57,255,20,0.2); animation: jg-pulse 1.5s ease-in-out infinite;
+}
+@keyframes jg-pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+#jetfill-guide .jg-title { flex: 1; font-weight: 700; font-size: 14px; }
+#jetfill-guide .jg-close { background: none; border: none; color: #6b7280; font-size: 19px; cursor: pointer; line-height: 1; }
+#jetfill-guide .jg-close:hover { color: #e7e9ee; }
+
+#jetfill-guide .jg-progress {
+  padding: 10px 14px 0; font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px; letter-spacing: 0.08em; color: #39ff14; text-transform: uppercase;
+}
+#jetfill-guide .jg-label { padding: 6px 14px 12px; font-size: 14px; line-height: 1.5; color: #d6dae3; }
+
+#jetfill-guide .jg-actions { display: flex; gap: 10px; padding: 0 14px 14px; }
+#jetfill-guide .jg-skip {
+  flex: none; background: transparent; color: #8a93a6;
+  border: 1px solid #2a2f3d; border-radius: 10px; padding: 11px 16px; cursor: pointer; font-size: 13px;
+}
+#jetfill-guide .jg-skip:hover { color: #e7e9ee; border-color: #6b7280; }
+#jetfill-guide .jg-next {
+  flex: 1; background: #39ff14; color: #06210a; border: none;
+  border-radius: 10px; padding: 11px 16px; cursor: pointer; font-weight: 700; font-size: 14px;
+  box-shadow: 0 8px 22px rgba(57,255,20,0.3);
+}
+#jetfill-guide .jg-next:hover { filter: brightness(1.05); }
+
+/* The bright neon-green box around the field being reviewed */
+.jetfill-guide-highlight {
+  outline: 3px solid #39ff14 !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 4px rgba(57,255,20,0.22), 0 0 26px rgba(57,255,20,0.55) !important;
+  border-radius: 6px !important;
+  scroll-margin: 140px !important;
+  transition: box-shadow 0.25s ease, outline-color 0.25s ease;
+}
