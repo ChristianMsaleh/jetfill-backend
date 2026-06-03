@@ -272,6 +272,8 @@ function savedAnswersUI(p) {
   `).join("");
   return `<ul id="saList" class="sa-list">${list}</ul>
     <button id="saAddBtn" type="button" class="sa-add-btn">+ Add a saved answer</button>
+    <button id="saStarterBtn" type="button" class="sa-add-btn" style="margin-top:8px;opacity:0.7;">+ Load 10 common screening questions</button>
+    <p class="hint" style="margin-top:6px;">Adds questions almost every application asks. Fill in your answers once, JetFill reuses them automatically.</p>
     <div class="field" style="margin-top:14px">
       <label>Question</label>
       <input id="saQ" type="text" placeholder="e.g. Why do you want to work here?" />
@@ -371,6 +373,32 @@ function wireSavedAnswers() {
       render();
     });
   });
+  const starterBtn = document.getElementById("saStarterBtn");
+  if (starterBtn) starterBtn.addEventListener("click", () => {
+    const STARTER = [
+      { question: "Are you legally authorized to work in the United States?", answer: "" },
+      { question: "Will you now or in the future require sponsorship for employment visa status?", answer: "" },
+      { question: "Why do you want to work at this company?", answer: "" },
+      { question: "Tell us about yourself.", answer: "" },
+      { question: "What are your salary expectations?", answer: "" },
+      { question: "Are you willing to relocate?", answer: "" },
+      { question: "Are you willing to travel for this role?", answer: "" },
+      { question: "How did you hear about this position?", answer: "" },
+      { question: "What is your highest level of education?", answer: "" },
+      { question: "Do you have experience managing or leading a team?", answer: "" },
+    ];
+    const existing = (profile.savedAnswers || []).map(a => a.question.toLowerCase());
+    let added = 0;
+    STARTER.forEach(qa => {
+      if (!existing.includes(qa.question.toLowerCase())) {
+        profile.savedAnswers.push(qa);
+        added++;
+      }
+    });
+    renderStep(currentStep);
+    if (added === 0) alert("All 10 questions are already in your list.");
+  });
+
   document.getElementById("saAddBtn").addEventListener("click", () => {
     const q = document.getElementById("saQ").value.trim();
     const a = document.getElementById("saA").value.trim();
