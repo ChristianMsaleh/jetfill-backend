@@ -7,7 +7,7 @@
   --muted: rgba(240,236,228,0.35);
   --accent: #c0392b;
   --neon: #c0392b;
-  --neon-30: rgba(192,57,43,0.30);
+  --neon-30: rgba(54,214,255,0.30);
   --neon-50: rgba(54,214,255,0.50);
   --radius: 2px;
   --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -48,12 +48,12 @@ body {
     0 16px 50px rgba(0,0,0,0.4);
 }
 .card legend {
-  font-family: var(--mono); font-size: 11px;
+  font-family: var(--mono); font-size: 15px;
   letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--accent); padding: 0 2px; margin-bottom: 6px;
 }
-.micro { color: var(--muted); font-size: 12.5px; margin-top: 10px; }
-.micro input[type="file"] { color: var(--muted); font-family: var(--mono); font-size: 2px; }
+.micro { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.micro input[type="file"] { color: var(--muted); font-family: var(--mono); font-size: 14px; }
 
 .grid {
   display: grid;
@@ -62,7 +62,7 @@ body {
 }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field.full { grid-column: 1 / -1; }
-.field > span { font-size: 12.5px; color: var(--muted); }
+.field > span { font-size: 14px; color: var(--muted); }
 
 input, textarea, select {
   font-family: var(--sans);
@@ -92,7 +92,7 @@ select { appearance: none; cursor: pointer; }
   color: var(--text);
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: var(--radius);
-  font-family: var(--mono); font-size: 2px; letter-spacing: 0.02em;
+  font-family: var(--mono); font-size: 14px; letter-spacing: 0.02em;
   padding: 11px 16px; cursor: pointer;
   transition: 0.18s;
 }
@@ -307,17 +307,17 @@ select { appearance: none; cursor: pointer; }
   text-shadow: 0 0 14px rgba(54,214,255,0.6);
 }
 .dz-title {
-  font-family: var(--mono); font-size: 13.5px; letter-spacing: 0.02em;
+  font-family: var(--mono); font-size: 15px; letter-spacing: 0.02em;
   color: #dff4ff;
 }
 .dz-title.warn { color: #ffd27a; }
-.dz-sub { font-size: 2px; color: var(--muted); }
+.dz-sub { font-size: 14px; color: var(--muted); }
 .dz-browse { color: var(--neon); text-decoration: underline; }
 
 /* "Or paste your resume text" — new font + colour, and a tinted box */
 .resume-label {
   font-family: var(--mono) !important;
-  font-size: 12.5px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--neon) !important;
@@ -337,7 +337,7 @@ select { appearance: none; cursor: pointer; }
 /* Auto-fill from resume: status note + brief field highlight */
 .autofill-note {
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: 14px;
   font-family: var(--mono);
   color: var(--accent);
   background: rgba(74,222,128,0.08);
@@ -360,7 +360,7 @@ input.autofilled, select.autofilled {
 /* Backend status indicator */
 .be-status {
   display: inline-flex; align-items: center; gap: 7px;
-  margin-top: 14px; font-family: var(--mono); font-size: 2px;
+  margin-top: 14px; font-family: var(--mono); font-size: 14px;
   color: var(--muted); border: 1px solid var(--line);
   border-radius: 999px; padding: 6px 2px; background: rgba(0,0,0,0.25);
 }
@@ -377,8 +377,8 @@ input.autofilled, select.autofilled {
   position: relative; background: var(--surface-2);
   border: 1px solid var(--line); border-radius: 2px; padding: 11px 34px 11px 13px;
 }
-.saved-item .sa-q { font-weight: 600; font-size: 13px; color: var(--neon); }
-.saved-item .sa-a { font-size: 13px; color: var(--text); margin-top: 3px; white-space: pre-wrap; }
+.saved-item .sa-q { font-weight: 600; font-size: 15px; color: var(--neon); }
+.saved-item .sa-a { font-size: 15px; color: var(--text); margin-top: 3px; white-space: pre-wrap; }
 .sa-del {
   position: absolute; top: 8px; right: 8px;
   background: none; border: none; color: var(--muted);
@@ -402,29 +402,29 @@ input.autofilled, select.autofilled {
 .setting-row input:checked + .toggle-track .toggle-thumb { left: 18px; background: var(--accent); }
 .setting-text { display: flex; flex-direction: column; gap: 3px; }
 .setting-text strong { font-size: 14px; font-weight: 600; }
-.setting-text small { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.setting-text small { font-size: 14px; color: var(--muted); line-height: 1.45; }
 
 /* Documents card (resume file + certificates) */
 .docs-section { margin-top: 14px; }
 .docs-section:first-of-type { margin-top: 4px; }
 .docs-h {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+  font-family: var(--mono); font-size: 15px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--neon); margin-bottom: 8px;
 }
 .docs-empty {
   padding: 2px 14px; border: 1px dashed var(--line); border-radius: 2px;
-  color: var(--muted); font-size: 13px; background: rgba(0,0,0,0.2);
+  color: var(--muted); font-size: 15px; background: rgba(0,0,0,0.2);
 }
 .doc-item {
   display: flex; align-items: center; gap: 10px;
   padding: 11px 2px; background: var(--surface-2); border: 1px solid var(--line);
   border-radius: 2px; position: relative;
 }
-.doc-item .doc-name { flex: 1; font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-item .doc-name { flex: 1; font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .cert-drop {
   border: 2px dashed var(--neon-30); border-radius: 2px;
-  padding: 18px; text-align: center; color: var(--muted); font-size: 13px;
+  padding: 18px; text-align: center; color: var(--muted); font-size: 15px;
   background: rgba(54,214,255,0.04); transition: 0.2s;
 }
 .cert-drop.dragover { background: rgba(54,214,255,0.12); border-color: var(--neon); color: var(--text); }
@@ -437,7 +437,7 @@ input.autofilled, select.autofilled {
   padding: 10px 2px; background: var(--surface-2); border: 1px solid var(--line);
   border-radius: 2px;
 }
-.cert-item .doc-name { flex: 1; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cert-item .doc-name { flex: 1; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .cert-del {
   background: none; border: 1px solid var(--line); color: var(--muted);
