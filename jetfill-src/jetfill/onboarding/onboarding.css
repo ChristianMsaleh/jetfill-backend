@@ -6,8 +6,8 @@
   --text: #f0ece4;
   --muted: rgba(240,236,228,0.35);
   --accent: #c0392b;
-  --neon: #36d6ff;
-  --neon-30: rgba(54,214,255,0.30);
+  --neon: #c0392b;
+  --neon-30: rgba(192,57,43,0.30);
   --neon-50: rgba(54,214,255,0.50);
   --radius: 2px;
   --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -70,7 +70,7 @@ input, textarea, select {
   color: var(--text);
   background: rgba(13,22,36,0.55);
   border: 1.5px solid var(--neon-30);
-  border-radius: 10px;
+  border-radius: 2px;
   padding: 10px 2px;
   transition: 0.16s;
   width: 100%;
@@ -342,7 +342,7 @@ select { appearance: none; cursor: pointer; }
   color: var(--accent);
   background: rgba(74,222,128,0.08);
   border: 1px solid rgba(74,222,128,0.35);
-  border-radius: 10px;
+  border-radius: 2px;
   padding: 9px 2px;
 }
 .autofill-note.hidden { display: none; }
@@ -375,7 +375,7 @@ input.autofilled, select.autofilled {
 .saved-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 2px 0; }
 .saved-item {
   position: relative; background: var(--surface-2);
-  border: 1px solid var(--line); border-radius: 10px; padding: 11px 34px 11px 13px;
+  border: 1px solid var(--line); border-radius: 2px; padding: 11px 34px 11px 13px;
 }
 .saved-item .sa-q { font-weight: 600; font-size: 13px; color: var(--neon); }
 .saved-item .sa-a { font-size: 13px; color: var(--text); margin-top: 3px; white-space: pre-wrap; }
@@ -412,13 +412,13 @@ input.autofilled, select.autofilled {
   text-transform: uppercase; color: var(--neon); margin-bottom: 8px;
 }
 .docs-empty {
-  padding: 2px 14px; border: 1px dashed var(--line); border-radius: 10px;
+  padding: 2px 14px; border: 1px dashed var(--line); border-radius: 2px;
   color: var(--muted); font-size: 13px; background: rgba(0,0,0,0.2);
 }
 .doc-item {
   display: flex; align-items: center; gap: 10px;
   padding: 11px 2px; background: var(--surface-2); border: 1px solid var(--line);
-  border-radius: 10px; position: relative;
+  border-radius: 2px; position: relative;
 }
 .doc-item .doc-name { flex: 1; font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -435,7 +435,7 @@ input.autofilled, select.autofilled {
 .cert-item {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 2px; background: var(--surface-2); border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 2px;
 }
 .cert-item .doc-name { flex: 1; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

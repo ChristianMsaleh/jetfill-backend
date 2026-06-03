@@ -53,7 +53,7 @@ body {
   color: var(--muted);
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 2px;
   padding: 5px 9px;
   cursor: pointer;
   transition: 0.18s;
@@ -184,7 +184,7 @@ body {
   display: inline-flex; align-items: center; gap: 5px;
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em;
   color: var(--muted); border: 1px solid var(--line);
-  border-radius: 8px; padding: 4px 7px;
+  border-radius: 2px; padding: 4px 7px;
 }
 .be-status .be-dot {
   width: 7px; height: 7px; border-radius: 50%;
@@ -200,7 +200,7 @@ body {
   background: var(--surface); border: 1px solid var(--line);
 }
 .gap-score { display: flex; align-items: baseline; gap: 7px; margin-bottom: 8px; }
-.gs-n { font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--neon, #36d6ff); }
+.gs-n { font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--neon, #c0392b); }
 .gs-l { color: var(--muted); font-size: 12px; }
 .gap-sub { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
