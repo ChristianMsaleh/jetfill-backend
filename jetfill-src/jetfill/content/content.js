@@ -583,7 +583,7 @@
       label.textContent = truncate(item.label.trim(), 160);
       nextBtn.textContent = "Agree & next";
     } else if (item.type === "attestation") {
-      label.textContent = "This is an AI-use attestation. JetFill won't tick it for you " read it and check the box yourself if you agree, then continue.";
+      label.textContent = "This is an AI-use attestation. JetFill won't tick it for you - read it and check the box yourself if you agree, then continue.";
       nextBtn.textContent = "I've handled it  next";
     } else {
       label.textContent = `Needs your input: ${item.label}`;
@@ -606,7 +606,7 @@
   function finishGuide() {
     const panel = ensureGuidePanel();
     panel.querySelector("#jgProgress").textContent = "All set";
-    panel.querySelector("#jgLabel").textContent = "Everything's reviewed " give it a final look, then submit.";
+    panel.querySelector("#jgLabel").textContent = "Everything's reviewed - give it a final look, then submit.";
     panel.querySelector("#jgActions").innerHTML = '<button class="jg-next" id="jgDone">Done</button>';
     panel.querySelector("#jgDone").addEventListener("click", endGuidedReview);
   }
@@ -804,9 +804,9 @@
       const isText = ta.tagName === "INPUT" && ta.type !== "number";
       let questionForAI = question;
       if (isNum) {
-        questionForAI = question + "\n\n(Answer with just a number. Estimate honestly from the resume " if not directly stated, give a reasonable estimate based on dates and roles. If genuinely zero, answer 0.)";
+        questionForAI = question + "\n\n(Answer with just a number. Estimate honestly from the resume - if not directly stated, give a reasonable estimate based on dates and roles. If genuinely zero, answer 0.)";
       } else if (isText) {
-        questionForAI = question + "\n\n(Answer in 1"2 short sentences " this is a single-line input, not an essay.)";
+        questionForAI = question + "\n\n(Answer in 1-2 short sentences - this is a single-line input, not an essay.)";
       }
 
       try {
