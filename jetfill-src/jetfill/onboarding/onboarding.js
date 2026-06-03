@@ -42,6 +42,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("exportResume").addEventListener("click", exportResume);
   document.getElementById("exportProfile").addEventListener("click", exportProfile);
   document.getElementById("saAdd").addEventListener("click", addSavedAnswer);
+  // Belt-and-suspenders: never let the form do a native submit/reload.
+  document.getElementById("form").addEventListener("submit", (e) => e.preventDefault());
+  // Pressing Enter in the saved-answer inputs should add, not reload.
+  ["saQuestion", "saAnswer"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); addSavedAnswer(); }
+    });
+  });
 
   // When the user pastes/edits the resume text and clicks away, try to
   // auto-fill the profile from it.
@@ -76,7 +85,8 @@ function renderSavedAnswers() {
   });
 }
 
-function addSavedAnswer() {
+function addSavedAnswer(e) {
+  if (e) e.preventDefault();
   const q = document.getElementById("saQuestion");
   const a = document.getElementById("saAnswer");
   if (!q.value.trim() || !a.value.trim()) return;
