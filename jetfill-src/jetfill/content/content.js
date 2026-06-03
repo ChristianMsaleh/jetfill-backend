@@ -1,4 +1,4 @@
-/* JetFill — content.js
+/* JetFill " content.js
  * Runs in the page. Responsibilities:
  *   1. Respond to "scan" / "fill" messages from the popup.
  *   2. Render a small on-page overlay showing progress + per-field status.
@@ -44,13 +44,13 @@
   //  - option in a group (e.g. "How did you hear" -> LinkedIn) -> check the
   //    box whose own label matches the value
   const CONSENT_RE = /\backnowledge\b|\bagree\b|\bconsent\b|\bterms\b|privacy policy|i have read|i confirm|i affirm|responsible use|certify/i;
-  // AI-use attestations must NEVER be auto-checked or one-click "agreed" — the
+  // AI-use attestations must NEVER be auto-checked or one-click "agreed" " the
   // user has to physically tick these on the page themselves.
   const AI_ATTESTATION_RE = /responsible use|reflect my own work|my own work and experience|ai responsible|generated (with|by) ai/i;
 
   function fillCheckboxField(el, value) {
     // Guard against legal/consent boxes using ALL surrounding text, not just
-    // the box's own label — attestation wording often sits in a paragraph above.
+    // the box's own label " attestation wording often sits in a paragraph above.
     if (CONSENT_RE.test(consentText(el))) return "skipped";
     const label = (checkboxLabel(el) || "").toLowerCase();
 
@@ -86,7 +86,7 @@
       const others = [...node.querySelectorAll("input, select, textarea")].filter((i) => {
         if (i === el) return false;
         // Option-siblings of the same radio/checkbox group (same name) don't
-        // count as "other fields" — they're part of the same question.
+        // count as "other fields" " they're part of the same question.
         if (ownName && i.getAttribute("name") === ownName) return false;
         return true;
       });
@@ -115,15 +115,15 @@
   }
 
   // Country-name aliases used when matching against <select> options. ATSes
-  // are wildly inconsistent — some list "United States", some "USA", some "US",
-  // some "🇺🇸 United States of America". We try all variants for the country
+  // are wildly inconsistent " some list "United States", some "USA", some "US",
+  // some " United States of America". We try all variants for the country
   // category before falling back to fuzzy match.
   const COUNTRY_ALIASES = {
     "united states": ["us", "usa", "u s", "u s a", "united states of america", "america"],
     "united kingdom": ["uk", "u k", "great britain", "britain", "england"],
-    "argentina": ["arg"], "colombia": ["col"], "mexico": ["mex", "méxico"],
+    "argentina": ["arg"], "colombia": ["col"], "mexico": ["mex", "mxico"],
     "canada": ["can"], "germany": ["deu", "deutschland", "ger"],
-    "france": ["fra"], "spain": ["esp", "espana", "españa"],
+    "france": ["fra"], "spain": ["esp", "espana", "espaa"],
     "italy": ["ita", "italia"], "brazil": ["bra", "brasil"],
     "australia": ["aus"], "india": ["ind"], "china": ["chn"],
     "japan": ["jpn"], "south korea": ["kor", "korea"],
@@ -131,7 +131,7 @@
   };
 
   // Normalize text for matching: lowercase, strip accents, strip flag emoji
-  // and most punctuation, "&" → "and", collapse whitespace.
+  // and most punctuation, "&" ' "and", collapse whitespace.
   function normalizeForMatch(s) {
     return String(s == null ? "" : s)
       .normalize("NFD")
@@ -178,13 +178,13 @@
       if (exact) return commitSelect(el, exact.opt);
     }
     // Pass 2: option starts with variant (e.g. "United States of America"
-    // for variant "united states") — high-confidence partial.
+    // for variant "united states") " high-confidence partial.
     for (const v of variants) {
       if (v.length < 3) continue;
       const starts = opts.find((o) => o.text.startsWith(v) || o.val === v);
       if (starts) return commitSelect(el, starts.opt);
     }
-    // Pass 3: bidirectional substring match — fallback.
+    // Pass 3: bidirectional substring match " fallback.
     for (const v of variants) {
       if (v.length < 3) continue;
       const sub = opts.find((o) => o.text && (o.text.includes(v) || v.includes(o.text)));
@@ -275,7 +275,7 @@
       if (!v || v === "no" || v === "none") return "No";
       return "Yes";
     }
-    // Veteran: pass through (sensitive � don't assume)
+    // Veteran: pass through (sensitive - don't assume)
     if (key === "veteran") return value;
     // Disability: pass through
     if (key === "disability") return value;
@@ -334,7 +334,7 @@
           return true;
         }
       }
-      // No visible option matched — press Enter to accept the typed value.
+      // No visible option matched " press Enter to accept the typed value.
       el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
       return false;
     } catch (e) {
@@ -450,7 +450,7 @@
     lastValues = values;
     if (!lastScan.length) lastScan = window.JetFillMatcher.scanPage(document);
     clearLog();
-    setStatus("Filling…");
+    setStatus("Filling");
 
     const report = { filled: 0, skipped: 0, failed: 0 };
     const review = []; // things JetFill couldn't decide -> guided review after
@@ -471,7 +471,7 @@
       await new Promise((r) => setTimeout(r, 60));
     }
 
-    // "Do you have experience in X?" Yes/No questions — resolved locally
+    // "Do you have experience in X?" Yes/No questions " resolved locally
     // against the user's experience tags + resume, AI only as fallback.
     const experienceAnswered = await answerExperienceQuestions(values);
     if (experienceAnswered) report.filled += experienceAnswered;
@@ -488,12 +488,12 @@
     // Acknowledgment / consent boxes: auto-check only if the user opted in,
     // otherwise add them to the guided review so the user agrees themselves.
     // AI-use attestations are special: never auto-checked, never one-click
-    // agreed — always surfaced for the user to tick manually on the page.
+    // agreed " always surfaced for the user to tick manually on the page.
     const autoAck = values.autoAck === true || values.autoAck === "true";
     const consent = findConsentBoxes();
     consent.forEach((cb) => {
       const label = checkboxLabel(cb) || "Acknowledgment";
-      // Use the full surrounding text to decide if this is an AI attestation —
+      // Use the full surrounding text to decide if this is an AI attestation "
       // the wording ("reflect my own work", "responsible use") lives above the box.
       const isAI = AI_ATTESTATION_RE.test(consentText(cb));
       if (isAI) {
@@ -510,7 +510,7 @@
     // Keep filling as the user advances through multi-step forms.
     startStepObserver();
 
-    setStatus(`Done — ${report.filled} filled · ${review.length} to review`);
+    setStatus(`Done " ${report.filled} filled  ${review.length} to review`);
 
     // Walk the user through anything that still needs a human decision.
     if (review.length) startGuidedReview(review);
@@ -583,17 +583,17 @@
       label.textContent = truncate(item.label.trim(), 160);
       nextBtn.textContent = "Agree & next";
     } else if (item.type === "attestation") {
-      label.textContent = "This is an AI-use attestation. JetFill won't tick it for you — read it and check the box yourself if you agree, then continue.";
-      nextBtn.textContent = "I've handled it · next";
+      label.textContent = "This is an AI-use attestation. JetFill won't tick it for you " read it and check the box yourself if you agree, then continue.";
+      nextBtn.textContent = "I've handled it  next";
     } else {
       label.textContent = `Needs your input: ${item.label}`;
-      nextBtn.textContent = "Done · next";
+      nextBtn.textContent = "Done  next";
     }
   }
 
   function advanceGuide(act) {
     const item = guideItems[guideIdx];
-    // Only one-click "Agree" applies to ordinary consent boxes — never to AI
+    // Only one-click "Agree" applies to ordinary consent boxes " never to AI
     // attestations or plain input fields.
     if (act && item && item.type === "consent" && item.el && !item.el.checked) {
       clickControl(item.el);
@@ -606,7 +606,7 @@
   function finishGuide() {
     const panel = ensureGuidePanel();
     panel.querySelector("#jgProgress").textContent = "All set";
-    panel.querySelector("#jgLabel").textContent = "Everything's reviewed — give it a final look, then submit.";
+    panel.querySelector("#jgLabel").textContent = "Everything's reviewed " give it a final look, then submit.";
     panel.querySelector("#jgActions").innerHTML = '<button class="jg-next" id="jgDone">Done</button>';
     panel.querySelector("#jgDone").addEventListener("click", endGuidedReview);
   }
@@ -795,18 +795,18 @@
 
       // 2) Otherwise ask the backend for a tailored answer (capped, best-effort).
       if (aiCount >= 3) continue;
-      setStatus(`Writing answer: "${truncate(question, 40)}"…`);
+      setStatus(`Writing answer: "${truncate(question, 40)}"`);
 
       // Build a length/format hint based on the field type. LinkedIn/Indeed
-      // screening questions are usually small inputs — a 120-word essay there
+      // screening questions are usually small inputs " a 120-word essay there
       // breaks the form. Numeric inputs need just a number.
       const isNum = ta.tagName === "INPUT" && ta.type === "number";
       const isText = ta.tagName === "INPUT" && ta.type !== "number";
       let questionForAI = question;
       if (isNum) {
-        questionForAI = question + "\n\n(Answer with just a number. Estimate honestly from the resume — if not directly stated, give a reasonable estimate based on dates and roles. If genuinely zero, answer 0.)";
+        questionForAI = question + "\n\n(Answer with just a number. Estimate honestly from the resume " if not directly stated, give a reasonable estimate based on dates and roles. If genuinely zero, answer 0.)";
       } else if (isText) {
-        questionForAI = question + "\n\n(Answer in 1–2 short sentences — this is a single-line input, not an essay.)";
+        questionForAI = question + "\n\n(Answer in 1"2 short sentences " this is a single-line input, not an essay.)";
       }
 
       try {
@@ -815,7 +815,7 @@
         });
         if (resp && resp.answer) {
           let answer = resp.answer;
-          // For number inputs, pull out the first plain integer (max 60 — guards
+          // For number inputs, pull out the first plain integer (max 60 " guards
           // against AI returning a year like 2018 instead of years-of-experience).
           if (isNum) {
             const m = answer.match(/\b(\d{1,2})\b/);
@@ -827,7 +827,7 @@
           count++;
           aiCount++;
         } else {
-          break; // backend unavailable — stop trying
+          break; // backend unavailable " stop trying
         }
       } catch (e) {
         break;
@@ -928,7 +928,7 @@
     const t = normalizeForMatch(topic);
     const r = normalizeForMatch(resumeText);
     if (t.length < 3) return false;
-    // Word-boundary check on the normalized topic — must appear as a phrase.
+    // Word-boundary check on the normalized topic " must appear as a phrase.
     const pat = new RegExp(`\\b${t.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}\\b`, "i");
     return pat.test(r);
   }
@@ -956,11 +956,11 @@
       }
       // 3. AI fallback (capped at 3 to keep cost down)
       else if (aiCount < 3) {
-        setStatus(`Checking experience: ${truncate(topic, 30)}…`);
+        setStatus(`Checking experience: ${truncate(topic, 30)}`);
         try {
           const resp = await chrome.runtime.sendMessage({
             type: "JETFILL_ANSWER",
-            question: `Based ONLY on the resume below, do I have experience in "${topic}"? Answer with exactly one word: Yes or No. If the resume doesn't clearly show this experience, answer No — do not assume.`,
+            question: `Based ONLY on the resume below, do I have experience in "${topic}"? Answer with exactly one word: Yes or No. If the resume doesn't clearly show this experience, answer No " do not assume.`,
             jobListing: extractListing(),
             company: extractCompany()
           });
@@ -969,7 +969,7 @@
           else if (/^no/.test(ans)) answer = "No";
           aiCount++;
         } catch (e) {
-          // backend unreachable — leave unfilled, the guided panel will catch it
+          // backend unreachable " leave unfilled, the guided panel will catch it
           continue;
         }
       } else {
@@ -1045,7 +1045,7 @@
     return !el.value || !el.value.trim();
   }
 
-  function truncate(s, n) { return s.length > n ? s.slice(0, n) + "…" : s; }
+  function truncate(s, n) { return s.length > n ? s.slice(0, n) + "" : s; }
 
   // ---- "Fill this application" page badge --------------------------------
   function looksLikeApplication() {
@@ -1059,7 +1059,7 @@
     if (!looksLikeApplication()) return;
     const b = document.createElement("button");
     b.id = "jetfill-badge";
-    b.innerHTML = "⚡ Fill with JetFill";
+    b.innerHTML = " Fill with JetFill";
     b.addEventListener("click", pageInitiatedFill);
     document.documentElement.appendChild(b);
   }
