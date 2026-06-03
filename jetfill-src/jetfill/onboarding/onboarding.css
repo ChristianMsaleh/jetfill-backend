@@ -349,11 +349,11 @@ select { appearance: none; cursor: pointer; }
 
 input.autofilled, select.autofilled {
   border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px rgba(74,222,128,0.18), 0 0 16px rgba(74,222,128,0.22) !important;
+  box-shadow: 0 0 0 3px rgba(54,214,255,0.18), 0 0 16px rgba(74,222,128,0.22) !important;
   animation: jfFlash 0.5s ease;
 }
 @keyframes jfFlash {
-  from { background: rgba(74,222,128,0.18); }
+  from { background: rgba(54,214,255,0.18); }
   to   { background: rgba(13,22,36,0.55); }
 }
 
@@ -362,14 +362,14 @@ input.autofilled, select.autofilled {
   display: inline-flex; align-items: center; gap: 7px;
   margin-top: 14px; font-family: var(--mono); font-size: 14px;
   color: var(--muted); border: 1px solid var(--line);
-  border-radius: 999px; padding: 6px 2px; background: rgba(0,0,0,0.25);
+  border-radius: 6px; padding: 6px 14px; background: rgba(0,0,0,0.25);
 }
 .be-status .be-dot {
   width: 8px; height: 8px; border-radius: 50%; background: var(--muted);
   box-shadow: 0 0 0 3px rgba(138,147,166,0.12);
 }
-.be-status.on { color: var(--accent); border-color: rgba(74,222,128,0.4); }
-.be-status.on .be-dot { background: var(--accent); box-shadow: 0 0 0 3px rgba(74,222,128,0.18); }
+.be-status.on { color: var(--accent); border-color: rgba(54,214,255,0.4); }
+.be-status.on .be-dot { background: var(--accent); box-shadow: 0 0 0 3px rgba(54,214,255,0.18); }
 
 /* Saved answers */
 .saved-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 2px 0; }
@@ -398,7 +398,7 @@ input.autofilled, select.autofilled {
   position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
   border-radius: 50%; background: var(--muted); transition: 0.2s;
 }
-.setting-row input:checked + .toggle-track { background: rgba(74,222,128,0.18); border-color: var(--accent); }
+.setting-row input:checked + .toggle-track { background: rgba(54,214,255,0.18); border-color: var(--accent); }
 .setting-row input:checked + .toggle-track .toggle-thumb { left: 18px; background: var(--accent); }
 .setting-text { display: flex; flex-direction: column; gap: 3px; }
 .setting-text strong { font-size: 14px; font-weight: 600; }
@@ -457,4 +457,4 @@ input.autofilled, select.autofilled {
   font-weight: 600; font-size: 14px;
   transition: 0.18s;
 }
-.wizard-launch:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(74,222,128,0.18); }
+.wizard-launch:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(54,214,255,0.18); }

@@ -191,7 +191,7 @@ body {
   background: var(--muted); box-shadow: 0 0 0 3px rgba(138,147,166,0.12);
 }
 .be-status.on .be-dot { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-.be-status.on { color: var(--accent); border-color: rgba(74,222,128,0.3); }
+.be-status.on { color: var(--accent); border-color: rgba(54,214,255,0.3); }
 
 /* Keyword gap */
 .gap-btn { margin-top: 10px; }
@@ -209,4 +209,4 @@ body {
   background: rgba(251,191,36,0.1); color: #fbbf24;
   border: 1px solid rgba(251,191,36,0.3); border-radius: 999px; padding: 3px 9px;
 }
-.chip.ok { background: var(--accent-dim); color: var(--accent); border-color: rgba(74,222,128,0.3); }
+.chip.ok { background: var(--accent-dim); color: var(--accent); border-color: rgba(54,214,255,0.3); }
