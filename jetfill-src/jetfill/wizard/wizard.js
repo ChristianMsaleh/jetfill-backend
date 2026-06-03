@@ -145,7 +145,7 @@ const STEPS = [
   {
     id: "education",
     title: "Education",
-    subtitle: "Your highest degree and where you got it.",
+    subtitle: "Add all your degrees — use the + button to add more.",
     render: (p) => choiceField("highestDegree", "Highest degree completed", DEGREE_OPTS, p.highestDegree) +
                    row2(textField("school", "School name", p.school), textField("fieldOfStudy", "Field of study", p.fieldOfStudy)) +
                    textField("gradYear", "Graduation year", p.gradYear, "2018", "number"),
