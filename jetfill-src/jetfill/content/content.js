@@ -282,42 +282,6 @@
     return value;
   }
 
-  // ---- Normalize profile values to radio/checkbox-compatible answers ------
-  // Many radio groups use "Yes"/"No" but profile stores "US Citizen" or "No".
-  // This maps profile values to the answer the radio/checkbox expects.
-  function normalizeValue(key, value) {
-    if (!value && value !== false) return value;
-    const v = String(value).toLowerCase().trim();
-    // Work authorization: any truthy non-"no" value means Yes
-    if (key === "workAuth") {
-      if (!v || v === "no" || v === "false") return "No";
-      return "Yes";
-    }
-    // Sponsorship: "No" means they don't need it (most common answer)
-    if (key === "sponsorship") {
-      if (v === "yes" || v === "true") return "Yes";
-      return "No";
-    }
-    // Relocate: pass through yes/no
-    if (key === "relocate") {
-      if (v === "yes" || v === "true") return "Yes";
-      if (v === "no" || v === "false") return "No";
-      return value;
-    }
-    // Background check and drug test: default Yes if field exists in profile
-    if (key === "backgroundCheck" || key === "drugTest") return "Yes";
-    // Driver license: Yes if they have one
-    if (key === "driverLicense") {
-      if (!v || v === "no" || v === "none") return "No";
-      return "Yes";
-    }
-    // Veteran: pass through (sensitive — don't assume)
-    if (key === "veteran") return value;
-    // Disability: pass through
-    if (key === "disability") return value;
-    return value;
-  }
-
   // ---- Apply one resolved field -----------------------------------------
   function applyField(entry, value) {
     if (value === undefined || value === null || value === "") return "skipped";
