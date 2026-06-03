@@ -5,178 +5,219 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="onboarding.css" />
   <title>JetFill — Set up your profile</title>
 </head>
 <body>
   <div class="scene" aria-hidden="true">
-    <div class="sky"></div>
-    <div class="cityglow"></div>
-    <div class="buildings"></div>
-    <div class="bokeh"></div>
-    <div class="tree tree-l"></div>
-    <div class="tree tree-r"></div>
+    <div class="sky"></div><div class="cityglow"></div><div class="buildings"></div>
+    <div class="bokeh"></div><div class="tree tree-l"></div><div class="tree tree-r"></div>
   </div>
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="glass-vignette" aria-hidden="true"></div>
 
-  <div class="shell">
-    <header class="hero">
-      <div class="brand"><span class="brand-mark">JET</span><span>FILL</span></div>
-      <h1>Set up once. Apply everywhere.</h1>
-      <p>Everything here is stored locally in your browser. JetFill reuses it to fill applications and feeds your resume to the tailoring step.</p>
-      <span id="backendStatus" class="be-status"><span class="be-dot"></span><span class="be-text">checking AI backend…</span></span>
-      <a href="../wizard/wizard.html" class="wizard-launch">✨ Complete profile with the setup wizard →</a>
-    </header>
+  <!-- CYBERPUNK TOPBAR -->
+  <header class="cyber-topbar">
+    <div class="cyber-logo">JET<span>FILL</span></div>
+    <div class="cyber-version">Neural Autofill v2.4</div>
+    <span id="backendStatus" class="be-status" style="margin-left:auto"><span class="be-dot"></span><span class="be-text">checking AI backend…</span></span>
+  </header>
 
-    <form id="form">
-      <fieldset class="card resume-card">
-        <legend>Resume</legend>
-        <div id="dropzone" class="dropzone">
-          <input type="file" id="resumeFile" accept=".txt,.md,.text,.pdf,.doc,.docx,.rtf,.png,.jpg,.jpeg,.webp,.bmp,.gif" hidden />
-          <div class="dz-inner">
-            <span class="dz-icon">⤓</span>
-            <span class="dz-title" id="dzTitle">Drag &amp; drop your resume here</span>
-            <span class="dz-sub">or <span class="dz-browse">click to choose a file</span> &nbsp;·&nbsp; PDF, Word, image, or TXT</span>
-          </div>
-        </div>
-        <label class="field full resume-field">
-          <span class="resume-label">Or paste your resume text</span>
-          <textarea id="resumeText" rows="7" placeholder="Paste the full text of your resume here…"></textarea>
-        </label>
-        <p id="autofillNote" class="autofill-note hidden"></p>
-      </fieldset>
+  <!-- PAGE LAYOUT: form left, gauge right -->
+  <div class="ob-page-wrap">
 
-      <fieldset class="card">
-        <legend>Identity</legend>
-        <div class="grid">
-          <label class="field"><span>First name</span><input id="firstName" /></label>
-          <label class="field"><span>Last name</span><input id="lastName" /></label>
-          <label class="field"><span>Email</span><input id="email" type="email" /></label>
-          <label class="field"><span>Phone</span><input id="phone" type="tel" /></label>
-          <label class="field"><span>LinkedIn URL</span><input id="linkedin" /></label>
-          <label class="field"><span>GitHub / Portfolio</span><input id="portfolio" /></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="card">
-        <legend>Location</legend>
-        <div class="grid">
-          <label class="field full"><span>Street address</span><input id="addressLine" /></label>
-          <label class="field"><span>City</span><input id="city" /></label>
-          <label class="field"><span>State / Region</span><input id="state" /></label>
-          <label class="field"><span>ZIP / Postal</span><input id="zip" /></label>
-          <label class="field"><span>Country</span><input id="country" /></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="card">
-        <legend>Current role</legend>
-        <div class="grid">
-          <label class="field"><span>Current title</span><input id="currentTitle" /></label>
-          <label class="field"><span>Current company</span><input id="currentCompany" /></label>
-          <label class="field"><span>Salary expectation</span><input id="salary" /></label>
-          <label class="field"><span>Notice / availability</span><input id="noticePeriod" placeholder="e.g. 2 weeks" /></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="card">
-        <legend>Screening answers</legend>
-        <div class="grid">
-          <label class="field"><span>Authorized to work?</span>
-            <select id="workAuth"><option value="">—</option><option>Yes</option><option>No</option></select>
-          </label>
-          <label class="field"><span>Need visa sponsorship?</span>
-            <select id="sponsorship"><option value="">—</option><option>No</option><option>Yes</option></select>
-          </label>
-          <label class="field"><span>Willing to relocate?</span>
-            <select id="relocate"><option value="">—</option><option>Yes</option><option>No</option></select>
-          </label>
-          <label class="field"><span>How did you hear about us?</span><input id="referral" placeholder="e.g. LinkedIn" /></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="card">
-        <legend>EEO (optional)</legend>
-        <p class="micro">These are voluntary self-identification questions many US applications ask. Leave blank to skip.</p>
-        <div class="grid">
-          <label class="field"><span>Gender</span><input id="gender" /></label>
-          <label class="field"><span>Race / Ethnicity</span><input id="race" /></label>
-          <label class="field"><span>Veteran status</span><input id="veteran" /></label>
-          <label class="field"><span>Disability status</span><input id="disability" /></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="card">
-        <legend>Autofill settings</legend>
-        <label class="setting-row">
-          <input type="checkbox" id="autoAck" />
-          <span class="toggle-track"><span class="toggle-thumb"></span></span>
-          <span class="setting-text">
-            <strong>Auto-agree to acknowledgment boxes</strong>
-            <small>When on, JetFill ticks privacy/terms boxes during autofill instead of asking. You're responsible for what you agree to — leave off if you'd rather review each one.</small>
-          </span>
-        </label>
-      </fieldset>
-
-      <fieldset class="card">
-        <legend>AI backend</legend>
-        <p class="micro">Where JetFill sends your resume for tailoring. Leave blank to use a local server at localhost:8787. After you deploy, paste your URL and the access token you set on the server.</p>
-        <label class="field full">
-          <span>Backend URL</span>
-          <input id="backendUrl" type="url" placeholder="https://your-app.onrender.com" />
-        </label>
-        <label class="field full">
-          <span>Access token</span>
-          <input id="backendToken" type="password" placeholder="the JETFILL_APP_TOKEN you set on the server" />
-        </label>
-      </fieldset>
-
-      <fieldset class="card">
-        <legend>Documents</legend>
-        <p class="micro">Resume and certificate files JetFill will auto-attach when an application asks for them. Stored only on this device.</p>
-        <div class="docs-section">
-          <div class="docs-h">Resume file</div>
-          <div id="resumeDocSlot" class="docs-empty">No file yet — drop your resume above and the original file gets saved here automatically.</div>
-        </div>
-        <div class="docs-section">
-          <div class="docs-h">Certificates</div>
-          <div id="certDrop" class="cert-drop">
-            <div class="cert-drop-text">Drop certificates here <span class="micro">(PDF, JPG, PNG · up to 8&nbsp;MB each)</span><br/><a id="certPick" href="#" class="cert-pick">or choose files</a></div>
-            <input id="certFile" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple hidden />
-          </div>
-          <ul id="certList" class="cert-list"></ul>
-        </div>
-      </fieldset>
-
-      <fieldset class="card">
-        <legend>Default narrative</legend>
-        <label class="field full">
-          <span>Professional summary</span>
-          <textarea id="summary" rows="3" placeholder="A short summary. The tailoring step rewrites this per job when enabled."></textarea>
-        </label>
-      </fieldset>
-
-      <fieldset class="card">
-        <legend>Saved answers</legend>
-        <p class="micro">Reusable answers to common questions ("Why this company?", "Tell us about yourself"). JetFill uses these when it sees a matching question; for unknown ones it asks the AI to write a tailored answer.</p>
-        <ul id="savedList" class="saved-list"></ul>
-        <div class="saved-add">
-          <input id="saQuestion" placeholder="Question (e.g. Why do you want to work here?)" />
-          <textarea id="saAnswer" rows="2" placeholder="Your reusable answer…"></textarea>
-          <button type="button" id="saAdd" class="export-btn">Add answer</button>
-        </div>
-      </fieldset>
-
-      <div class="actions">
-        <button type="submit" class="accent-btn">Save profile</button>
-        <button type="button" id="exportResume" class="export-btn">Download resume (.txt)</button>
-        <button type="button" id="exportProfile" class="export-btn">Download full profile (.json)</button>
-        <span id="saved" class="saved hidden">Saved ✓</span>
+    <!-- LEFT: existing form -->
+    <div class="ob-form-col">
+      <div class="ob-form-header">
+        <h1>Set up once. <span>Apply everywhere.</span></h1>
+        <p>Everything here is stored locally in your browser. JetFill reuses it to fill applications and feeds your resume to the tailoring step.</p>
+        <a href="../wizard/wizard.html" class="wizard-launch">✨ Complete profile with the setup wizard →</a>
       </div>
-    </form>
-  </div>
+
+      <form id="form">
+        <fieldset class="card resume-card">
+          <legend>Resume</legend>
+          <div id="dropzone" class="dropzone">
+            <input type="file" id="resumeFile" accept=".txt,.md,.text,.pdf,.doc,.docx,.rtf,.png,.jpg,.jpeg,.webp,.bmp,.gif" hidden />
+            <div class="dz-inner">
+              <span class="dz-icon">⤓</span>
+              <span class="dz-title" id="dzTitle">Drag &amp; drop your resume here</span>
+              <span class="dz-sub">or <span class="dz-browse">click to choose a file</span> &nbsp;·&nbsp; PDF, Word, image, or TXT</span>
+            </div>
+          </div>
+          <label class="field full resume-field">
+            <span class="resume-label">Or paste your resume text</span>
+            <textarea id="resumeText" rows="7" placeholder="Paste the full text of your resume here…"></textarea>
+          </label>
+          <p id="autofillNote" class="autofill-note hidden"></p>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Identity</legend>
+          <div class="grid">
+            <label class="field"><span>First name</span><input id="firstName" /></label>
+            <label class="field"><span>Last name</span><input id="lastName" /></label>
+            <label class="field"><span>Email</span><input id="email" type="email" /></label>
+            <label class="field"><span>Phone</span><input id="phone" type="tel" /></label>
+            <label class="field"><span>LinkedIn URL</span><input id="linkedin" /></label>
+            <label class="field"><span>GitHub / Portfolio</span><input id="portfolio" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Location</legend>
+          <div class="grid">
+            <label class="field full"><span>Street address</span><input id="addressLine" /></label>
+            <label class="field"><span>City</span><input id="city" /></label>
+            <label class="field"><span>State / Region</span><input id="state" /></label>
+            <label class="field"><span>ZIP / Postal</span><input id="zip" /></label>
+            <label class="field"><span>Country</span><input id="country" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Current role</legend>
+          <div class="grid">
+            <label class="field"><span>Current title</span><input id="currentTitle" /></label>
+            <label class="field"><span>Current company</span><input id="currentCompany" /></label>
+            <label class="field"><span>Years of experience</span><input id="yearsExperience" type="number" placeholder="e.g. 5" /></label>
+            <label class="field"><span>Salary expectation</span><input id="salary" /></label>
+            <label class="field"><span>Notice / availability</span><input id="noticePeriod" placeholder="e.g. 2 weeks" /></label>
+            <label class="field"><span>Work authorization</span><input id="workAuthText" placeholder="e.g. US Citizen" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Screening answers</legend>
+          <div class="grid">
+            <label class="field"><span>Authorized to work?</span>
+              <select id="workAuth"><option value="">—</option><option>Yes</option><option>No</option></select>
+            </label>
+            <label class="field"><span>Need visa sponsorship?</span>
+              <select id="sponsorship"><option value="">—</option><option>No</option><option>Yes</option></select>
+            </label>
+            <label class="field"><span>Willing to relocate?</span>
+              <select id="relocate"><option value="">—</option><option>Yes</option><option>No</option></select>
+            </label>
+            <label class="field"><span>How did you hear about us?</span><input id="referral" placeholder="e.g. LinkedIn" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>EEO (optional)</legend>
+          <p class="micro">Voluntary self-identification questions. Leave blank to skip.</p>
+          <div class="grid">
+            <label class="field"><span>Gender</span><input id="gender" /></label>
+            <label class="field"><span>Race / Ethnicity</span><input id="race" /></label>
+            <label class="field"><span>Veteran status</span><input id="veteran" /></label>
+            <label class="field"><span>Disability status</span><input id="disability" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Autofill settings</legend>
+          <label class="setting-row">
+            <input type="checkbox" id="autoAck" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="setting-text">
+              <strong>Auto-agree to acknowledgment boxes</strong>
+              <small>When on, JetFill ticks privacy/terms boxes during autofill.</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>AI backend</legend>
+          <p class="micro">Where JetFill sends your resume for tailoring.</p>
+          <label class="field full"><span>Backend URL</span><input id="backendUrl" type="url" placeholder="https://your-app.onrender.com" /></label>
+          <label class="field full"><span>Access token</span><input id="backendToken" type="password" placeholder="the JETFILL_APP_TOKEN you set on the server" /></label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Documents</legend>
+          <p class="micro">Resume and certificate files JetFill will auto-attach when an application asks for them.</p>
+          <div class="docs-section">
+            <div class="docs-h">Resume file</div>
+            <div id="resumeDocSlot" class="docs-empty">No file yet — drop your resume above.</div>
+          </div>
+          <div class="docs-section">
+            <div class="docs-h">Certificates</div>
+            <div id="certDrop" class="cert-drop">
+              <div class="cert-drop-text">Drop certificates here <span class="micro">(PDF, JPG, PNG · up to 8 MB each)</span><br/><a id="certPick" href="#" class="cert-pick">or choose files</a></div>
+              <input id="certFile" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple hidden />
+            </div>
+            <ul id="certList" class="cert-list"></ul>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Default narrative</legend>
+          <label class="field full">
+            <span>Professional summary</span>
+            <textarea id="summary" rows="3" placeholder="A short summary. The tailoring step rewrites this per job when enabled."></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Saved answers</legend>
+          <p class="micro">Reusable answers to common questions. JetFill uses these when it sees a matching question; AI writes tailored answers for the rest.</p>
+          <ul id="savedList" class="saved-list"></ul>
+          <div class="saved-add">
+            <input id="saQuestion" placeholder="Question (e.g. Why do you want to work here?)" />
+            <textarea id="saAnswer" rows="2" placeholder="Your reusable answer…"></textarea>
+            <button type="button" id="saAdd" class="export-btn">Add answer</button>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="accent-btn">Save profile</button>
+          <button type="button" id="exportResume" class="export-btn">Download resume (.txt)</button>
+          <button type="button" id="exportProfile" class="export-btn">Download full profile (.json)</button>
+          <span id="saved" class="saved hidden">Saved ✓</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- RIGHT: Cyberpunk gauge sidebar -->
+    <aside class="ob-gauge-col">
+      <div class="gauge-card">
+        <div class="gauge-card-eyebrow">// profile_strength_analysis</div>
+
+        <div class="gauge-ring-row">
+          <div class="gauge-ring-wrap">
+            <canvas id="gaugeCanvas" width="130" height="130"></canvas>
+            <div class="gauge-center">
+              <span class="gauge-score" id="gaugeScore">0</span>
+              <span class="gauge-pct-sym">%</span>
+              <span class="gauge-word" id="gaugeWord">No Data</span>
+            </div>
+          </div>
+          <div class="gauge-bars">
+            <div class="gb-row">
+              <div class="gb-header"><span class="gb-name">Contact</span><span class="gb-val" id="gbValContact">0/5</span></div>
+              <div class="gb-track"><div class="gb-fill contact" id="gbContact"></div></div>
+            </div>
+            <div class="gb-row">
+              <div class="gb-header"><span class="gb-name">Work History</span><span class="gb-val" id="gbValWork">0/4</span></div>
+              <div class="gb-track"><div class="gb-fill work" id="gbWork"></div></div>
+            </div>
+            <div class="gb-row">
+              <div class="gb-header"><span class="gb-name">Resume</span><span class="gb-val" id="gbValResume">missing</span></div>
+              <div class="gb-track"><div class="gb-fill resume" id="gbResume"></div></div>
+            </div>
+            <div class="gb-row">
+              <div class="gb-header"><span class="gb-name">Cover Letter</span><span class="gb-val" id="gbValCover">missing</span></div>
+              <div class="gb-track"><div class="gb-fill cover" id="gbCover"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gauge-tips" id="gaugeTips"></div>
+      </div>
+    </aside>
+
+  </div><!-- end page wrap -->
 
   <script src="../lib/resumeStore.js"></script>
   <script src="../lib/vendor/pdf.min.js"></script>
@@ -184,5 +225,6 @@
   <script src="../lib/vendor/tesseract/tesseract.min.js"></script>
   <script src="rain.js"></script>
   <script src="onboarding.js"></script>
+  <script src="gauge.js"></script>
 </body>
 </html>

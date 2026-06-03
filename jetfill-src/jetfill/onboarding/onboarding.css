@@ -458,3 +458,168 @@ input.autofilled, select.autofilled {
   transition: 0.18s;
 }
 .wizard-launch:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(54,214,255,0.18); }
+/* ================================================================
+   JetFill Onboarding — Cyberpunk additions
+   Append this to the bottom of onboarding.css
+   ================================================================ */
+
+/* ── CYBERPUNK TOPBAR ──────────────────────────────────────── */
+.cyber-topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 20px;
+  padding: 12px 28px;
+  background: rgba(0, 6, 18, 0.95);
+  border-bottom: 1px solid rgba(0,255,255,0.12);
+  backdrop-filter: blur(12px);
+}
+.cyber-topbar::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, #f72585, #7209b7, #0ff, transparent);
+  opacity: 0.5;
+}
+.cyber-logo {
+  font-family: 'Orbitron', 'JetBrains Mono', monospace;
+  font-size: 20px; font-weight: 900;
+  letter-spacing: 0.08em; color: #fff;
+  flex-shrink: 0;
+}
+.cyber-logo span { color: #f72585; }
+.cyber-version {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(0,255,255,0.25);
+}
+
+/* ── PAGE LAYOUT ───────────────────────────────────────────── */
+.ob-page-wrap {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 0;
+  align-items: start;
+  min-height: 100vh;
+}
+
+.ob-form-col {
+  padding: 32px 40px 60px;
+  border-right: 1px solid rgba(0,255,255,0.08);
+}
+
+.ob-form-header { margin-bottom: 32px; }
+.ob-form-header h1 {
+  font-size: 28px; font-weight: 700;
+  line-height: 1.2; margin-bottom: 10px;
+}
+.ob-form-header h1 span { color: var(--accent); }
+.ob-form-header p {
+  font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 14px;
+}
+
+.ob-gauge-col {
+  padding: 24px 20px;
+  position: sticky; top: 57px;
+  background: rgba(0,4,12,0.7);
+}
+
+/* ── GAUGE CARD ────────────────────────────────────────────── */
+.gauge-card {
+  background: rgba(0,10,25,0.9);
+  border: 1px solid rgba(0,255,255,0.14);
+  padding: 20px 18px;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.gauge-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, #f72585, #7209b7, #0ff);
+}
+/* CRT scanlines */
+.gauge-card::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.12) 3px, rgba(0,0,0,0.12) 4px
+  );
+  z-index: 1;
+}
+.gauge-card-eyebrow {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(0,255,255,0.35);
+  text-align: center; margin-bottom: 16px;
+  position: relative; z-index: 2;
+}
+
+/* ── RING + BARS ROW ───────────────────────────────────────── */
+.gauge-ring-row {
+  display: flex; align-items: center; gap: 14px;
+  position: relative; z-index: 2;
+  margin-bottom: 16px;
+}
+.gauge-ring-wrap {
+  position: relative; width: 130px; height: 130px; flex-shrink: 0;
+}
+#gaugeCanvas { display: block; }
+.gauge-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.gauge-score {
+  font-family: 'Orbitron', monospace;
+  font-size: 34px; font-weight: 700; line-height: 1;
+  color: #f72585;
+  text-shadow: 0 0 14px rgba(247,37,133,0.7), 0 0 30px rgba(247,37,133,0.3);
+}
+.gauge-pct-sym { font-family: var(--mono); font-size: 14px; color: rgba(247,37,133,0.4); }
+.gauge-word {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); margin-top: 4px;
+}
+
+/* ── BREAKDOWN BARS ────────────────────────────────────────── */
+.gauge-bars { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.gb-row { display: flex; flex-direction: column; gap: 4px; }
+.gb-header { display: flex; justify-content: space-between; align-items: center; }
+.gb-name {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+}
+.gb-val {
+  font-family: var(--mono); font-size: 9px;
+  color: rgba(0,255,255,0.6);
+}
+.gb-track { height: 3px; background: rgba(255,255,255,0.06); border-radius: 1px; overflow: hidden; }
+.gb-fill { height: 100%; width: 0%; transition: width 0.7s ease; border-radius: 1px; }
+.gb-fill.contact { background: #0ff;    box-shadow: 0 0 6px rgba(0,255,255,0.7); }
+.gb-fill.work    { background: #7209b7; box-shadow: 0 0 6px rgba(114,9,183,0.7); }
+.gb-fill.resume  { background: #f72585; box-shadow: 0 0 6px rgba(247,37,133,0.7); }
+.gb-fill.cover   { background: #4cc9f0; box-shadow: 0 0 6px rgba(76,201,240,0.6); }
+
+/* ── TIPS ──────────────────────────────────────────────────── */
+.gauge-tips {
+  border-top: 1px solid rgba(0,255,255,0.08);
+  padding-top: 12px; margin-top: 4px;
+  display: flex; flex-direction: column; gap: 7px;
+  position: relative; z-index: 2;
+}
+.gauge-tip {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.06em; line-height: 1.5;
+  color: rgba(247,37,133,0.65);
+  padding-left: 10px;
+  border-left: 2px solid rgba(247,37,133,0.3);
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ob-page-wrap { grid-template-columns: 1fr; }
+  .ob-form-col  { padding: 24px 20px 48px; border-right: none; }
+  .ob-gauge-col { position: static; padding: 0 20px 32px; }
+  .gauge-ring-row { justify-content: center; }
+}
