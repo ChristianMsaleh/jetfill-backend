@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { tailor } from "./tailor.js";
 import { parseResume } from "./parse.js";
+import { analyze } from "./analyze.js";
 import { answerQuestion } from "./answer.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -63,6 +64,24 @@ app.post("/parse", aiLimiter, requireToken, async (req, res) => {
   const { resumeText } = req.body || {};
   if (!resumeText || !resumeText.trim()) {
     return res.status(400).json({ error: "resumeText is required" });
+
+app.post("/analyze", aiLimiter, requireToken, async (req, res) => {
+  const { resumeText, jobDescription = "", company = "" } = req.body || {};
+  if (!resumeText || !resumeText.trim()) {
+    return res.status(400).json({ error: "resumeText is required" });
+  }
+  try {
+    const analysis = await analyze({
+      resumeText: clamp(resumeText, 12000),
+      jobDescription: clamp(jobDescription, 12000),
+      company: clamp(company, 200)
+    });
+    res.json({ analysis });
+  } catch (err) {
+    console.error("analyze failed:", err.message || err);
+    res.status(502).json({ error: "analyze_failed" });
+  }
+});
   }
   try {
     const profile = await parseResume(clamp(resumeText, 12000));
